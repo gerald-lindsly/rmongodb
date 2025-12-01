@@ -12,16 +12,7 @@ rmongodb.opensdf
 rmongodb.sdf
 rmongodb.suo
 rmongodb_1.0.tar.gz
-rmongodb/src/bson.h
-rmongodb/src/bson.c
-rmongodb/src/encoding.h
-rmongodb/src/encoding.c
-rmongodb/src/gridfs.h
-rmongodb/src/gridfs.c
-rmongodb/src/md5.h
-rmongodb/src/md5.c
-rmongodb/src/mongo.h
-rmongodb/src/mongo.c
-rmongodb/src/env.h
-rmongodb/src/env.c
-rmongodb/src/numbers.c
+# Compiled object files and shared libraries
+*.o
+*.so
+*.tar.gz
