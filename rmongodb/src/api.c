@@ -12,9 +12,12 @@
    See the License for the specific language governing permissions and
    limitations under the License.
 */
+
 #include <R.h>
 #include <R_ext/Rdynload.h>
 #include <R_ext/Visibility.h>
+#include <Rinternals.h>
+#include <stdlib.h> // <-- REPLACEMENT: for malloc/calloc/realloc/free
 
 #include "api_bson.h"
 #include "api_mongo.h"
@@ -147,23 +150,20 @@ static const R_CallMethodDef callMethods[] = {
 
 
 static void* _malloc(size_t size) {
-    return (void*)Calloc(size, char);
+    return (void*)calloc(size, sizeof(char));  // replaced Calloc
 }
-
 
 static void* _realloc(void* p, size_t size) {
-    return (void*)Realloc(p, size, char);
+    return (void*)realloc(p, size * sizeof(char));  // replaced Realloc
 }
 
-
 static void _free(void* p) {
-    Free(p);
+    free(p);  // replaced Free
 }
 
 static void _err_handler(const char* errmsg) {
     error(errmsg);
 }
-
 
 void attribute_visible R_init_rmongodb(DllInfo *dll) {
     R_registerRoutines(dll, NULL, callMethods, NULL, NULL);
