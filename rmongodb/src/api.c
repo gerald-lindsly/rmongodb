@@ -162,7 +162,7 @@ static void _free(void* p) {
 }
 
 static void _err_handler(const char* errmsg) {
-    error(errmsg);
+    error("%s", errmsg);
 }
 
 void attribute_visible R_init_rmongodb(DllInfo *dll) {
