@@ -451,7 +451,7 @@ SEXP _array_to_object(bson_iterator* iter) {
     do {
         bson_iterator_subiterator(&sub[dims], &sub[dims+1]);
         if (++dims > MAXDIM)
-            error("Max dimensions (%d) exceeded. Use an iterator\n");
+            error("Max dimensions (%d) exceeded. Use an iterator\n", MAXDIM);
         sub_type = bson_iterator_next(&sub[dims]);
     }
     while (sub_type == BSON_ARRAY);

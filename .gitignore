@@ -25,3 +25,7 @@ rmongodb/src/mongo.c
 rmongodb/src/env.h
 rmongodb/src/env.c
 rmongodb/src/numbers.c
+# Compiled object files and shared libraries
+*.o
+*.so
+*.tar.gz
